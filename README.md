@@ -1,8 +1,10 @@
 # RAG Agent — Document Question Answering with Citations
 
-A production-grade RAG (Retrieval-Augmented Generation) agent that answers questions from your uploaded PDF, MD, TXT, DOCX, and PPTX documents, with source citations and retrieval evaluation.
+A RAG (Retrieval-Augmented Generation) agent that answers questions from your uploaded PDF, MD, TXT, DOCX, and PPTX documents, with source citations and retrieval evaluation.
 
 Built with **LlamaIndex**, **ChromaDB**, **Chainlit**, and **NVIDIA NIM** (Nemotron 3 Ultra). Deploy locally with Docker.
+
+> ⚠️ **Status:** This is a demo / portfolio project. It is **not** production-ready. It lacks authentication, rate limiting, observability, prompt-injection guardrails, PII redaction, CI/CD, and load testing. Use it for learning or as a starting point—not for production workloads.
 
 ## 📋 Stack
 
@@ -78,7 +80,14 @@ Run the retrieval evaluation harness:
 python -m src.eval.harness
 ```
 
-Target: **recall@5 > 85%** (target metric; verify after indexing your own documents)
+> ⚠️ **Note:** These are **target** metrics, not verified results. You must run the harness yourself against your own documents to confirm actual performance.
+
+| Metric | Target |
+|--------|--------|
+| Recall@5 | > 85% |
+| Answer Relevance | > 90% |
+| Context Precision | > 80% |
+| Faithfulness | > 90% |
 
 ## 📁 Project Structure
 
@@ -107,15 +116,6 @@ rag-agent/
 └── tests/
     └── test_retrieval.py   # Unit tests
 ```
-
-## 📊 Evaluation Metrics
-
-| Metric | Target |
-|--------|--------|
-| Recall@5 | > 85% |
-| Answer Relevance | > 90% |
-| Context Precision | > 80% |
-| Faithfulness | > 90% |
 
 ## 📄 License
 
