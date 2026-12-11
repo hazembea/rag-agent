@@ -131,3 +131,41 @@ class EvalHarness:
         }
         Path(output_path).write_text(json.dumps(report, indent=2))
         print(f"[EVAL] Report saved to {output_path}")
+
+
+def main() -> None:
+    """Run the eval harness when executed as ``python -m src.eval.harness``."""
+    import json
+    from pathlib import Path
+
+    from src.agent.graph import RAGAgent
+    from src.config import settings
+
+    agent = RAGAgent()
+
+    test_cases_path = Path(__file__).resolve().parent / "test_cases.json"
+    with open(test_cases_path, "r", encoding="utf-8") as f:
+        test_cases = json.load(f)
+
+    harness = EvalHarness(agent, recall_at=settings.eval_recall_at)
+    results = harness.run_all(test_cases)
+    summary = harness.summary(results)
+
+    print("\n" + "=" * 60)
+    print("RETRIEVAL EVALUATION RESULTS")
+    print("=" * 60)
+    for r in results:
+        status = "HIT" if r.hit else "MISS"
+        print(
+            f"  [{status}] Q{r.question[:45]:45s} expected={r.expected_source:30s} "
+            f"rank={r.rank} retrieved={r.retrieved_sources}"
+        )
+    print("-" * 60)
+    for k, v in summary.items():
+        print(f"  {k}: {v}")
+    print("=" * 60)
+    print("RESULT: PASS" if summary.get("passed") else "RESULT: FAIL")
+
+
+if __name__ == "__main__":
+    main()
