@@ -1,0 +1,29 @@
+# =============================================================================
+# RAG Agent — Docker Compose
+# =============================================================================
+version: "3.8"
+
+services:
+  rag-agent:
+    build: .
+    container_name: rag-agent
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./chroma_db:/app/chroma_db      # حفظ بيانات الناقلات حتى لو حذفت الحاوية
+      - ./data:/app/data                 # ملفاتك المرفوعة
+      - ./.env:/app/.env                 # متغيرات البيئة
+      - ./.files:/app/.files             # ملفات Chainlit المؤقتة
+    env_file:
+      - .env
+    environment:
+      - CHAINLIT_HOST=0.0.0.0
+      - CHAINLIT_PORT=8000
+      - CHROMA_PERSIST_DIR=/app/chroma_db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s

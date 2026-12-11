@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "question": "What is the return window for unused items?",
+    "expected_source": "company_policy.txt"
+  },
+  {
+    "id": 2,
+    "question": "How many days of paid annual leave do employees get?",
+    "expected_source": "test_hr_policy.txt"
+  },
+  {
+    "id": 3,
+    "question": "What are the SmartHome Hub automation features?",
+    "expected_source": "test_product_guide.md"
+  },
+  {
+    "id": 4,
+    "question": "What is the maternity leave policy?",
+    "expected_source": "test_hr_policy.txt"
+  },
+  {
+    "id": 5,
+    "question": "How to report security incidents?",
+    "expected_source": "test_security_policy.docx"
+  },
+  {
+    "id": 6,
+    "question": "What are the standard working hours?",
+    "expected_source": "test_hr_policy.txt"
+  },
+  {
+    "id": 7,
+    "question": "What is the warranty period for SmartHome Hub?",
+    "expected_source": "test_product_guide.md"
+  },
+  {
+    "id": 8,
+    "question": "What is the termination notice period?",
+    "expected_source": "test_hr_policy.txt"
+  },
+  {
+    "id": 9,
+    "question": "How to contact HR department?",
+    "expected_source": "test_hr_policy.txt"
+  },
+  {
+    "id": 10,
+    "question": "What password change frequency is required?",
+    "expected_source": "test_security_policy.docx"
+  }
+]
